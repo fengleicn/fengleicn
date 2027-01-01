@@ -1,66 +1,94 @@
-<h1 align="center">fengleicn</h1>
-<p align="center"><strong>我喜欢把日常会用到的东西，从界面一路写到数据存储。</strong></p>
-<p align="center">简体中文 · <a href="https://github.com/fengleicn/fengleicn/blob/main/README.en.md">English</a></p>
+# 你好，我是 fengleicn
+
+[English](https://github.com/fengleicn/fengleicn/blob/main/README.en.md)　·　[我写的云信](https://github.com/fengleicn/cloud-computer)　·　[Telegram Collector](https://github.com/fengleicn/telegram_collector)　·　[给我写邮件](mailto:673319230@qq.com)
+
+我给自己的网站写了个聊天室。写着写着，想在旁边加个桌面。既然有桌面，总得能放文件吧？有了文件，又想在里面写点 C。最后，聊天室旁边真的多了一台能编译程序的电脑。
+
+现在它藏在云信的「发现」里。想知道这个项目为什么还叫 `cloud-computer`，大致就是这么回事。
+
+## [云信](https://cnhome.top/)
+
+如果只看一组图，我想给你看这三张。
 
 <p align="center">
-  <a href="https://github.com/fengleicn/cloud-computer">云信与云电脑</a>　·　<a href="https://github.com/fengleicn/telegram_collector">Telegram Collector</a>　·　<a href="mailto:673319230@qq.com">联系我</a>
+  <img width="31%" alt="划船群里有人在统计人数，有人在问咖啡加不加奶" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/boat.png">
+  <img width="31%" alt="在原来的接龙上把两个人改成三个" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/edit.png">
+  <img width="31%" alt="朋友圈发了六张湖边的照片，朋友来讨原图" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/post.png">
 </p>
 
-## 云信　·　给每个账号一台电脑
+小满在群里问周六几个人去划船。小树报了两个，临时又来一个，点开原来的接龙改一下就好。回到家，朋友圈里有人要原图，还有人惦记着那杯凉掉的咖啡。
 
-**[在线体验](https://cnhome.top/)**　·　[项目与完整功能](https://github.com/fengleicn/cloud-computer)　·　[手机安装手册](https://github.com/fengleicn/cloud-computer/blob/main/docs/apps.md)　·　[系统架构图](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md)　·　[加密与隐私](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-security.md)
+这几个朋友是我为了试功能编出来的。比起在两个账号之间来回发「测试 123」，我更想知道下面这些事。
 
-最初我想做一个可以四处逛的虚拟互联网。给它写了窗口和文件系统后，我又想知道，能不能让一个人从手机聊天切到桌面，写段 C 程序，再换台设备接着改？现在，打开云信的「发现」就能试试。
+- **聊天刷过去好几屏，还找得到集合地点吗？** 在群里搜一个「门」字，点结果回到原话，看清到底是南门还是北门。引用、收藏也能带你回去。
+- **不方便听语音时怎么办？** 长按语音，确认后转成文字。要当面说就打语音或视频电话。WebRTC 先试直连，有需要再尝试 TURN 中继。
+- **没网了，刚才那张照片还能看吗？** 最近读过的消息和部分媒体会加密缓存在本机。重新联网后，通过 WebSocket 接收更新。提醒和未读角标要看设备支持，锁屏通知默认隐藏正文。
 
 <p align="center">
-  <img width="31%" src="https://cnhome.top/showcase/yunxin-inbox.png" alt="云信会话与未读消息">
-  <img width="31%" src="https://cnhome.top/showcase/yunxin-discover.png" alt="发现里的云电脑">
-  <img width="31%" src="https://cnhome.top/showcase/yunxin-desktop.png" alt="手机上打开自己的云电脑">
+  <img width="31%" alt="搜门找到三条群消息" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/find.png">
+  <img width="31%" alt="定位到周六七点半北门见" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/jump.png">
+  <img width="31%" alt="三秒钟语音下方显示转写结果" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/read.png">
 </p>
 
-<p align="center"><sub>云信会话　→　发现　→　个人云电脑。截图来自隔离测试环境，使用虚构数据。</sub></p>
+好友名片、动态表情、文件、群公告、朋友圈可见范围、视频号、小微和股票自选都能试。还做了红包、转账和提现申请的站内账本，**没有接入银行或真实出款**。
 
-| 在云信里 | 我做了什么 |
-| --- | --- |
-| 找到朋友 | 云信号、个人头像与状态、扫码名片、好友验证、备注与星标、群聊、公告、@ 提醒和接龙。 |
-| 消息与通话 | 文字、图片、语音、文件、动态表情、语音转文字、搜索、引用、转发、撤回、收藏、草稿。WebRTC 音视频优先直连，按需尝试 TURN 中继。 |
-| 发现与服务 | 朋友圈、短视频、关注与评论、小微 AI、股票自选、站内账本、红包、转账及提现申请。没有外部支付或真实出款通道。 |
-| 随身使用 | 手机和桌面布局、边缘返回手势、可安装 PWA、消息与来电通知、未读角标。WebSocket 同步新消息，IndexedDB 加密缓存近期记录。 |
+[打开云信](https://cnhome.top/) · [怎么装到手机](https://github.com/fengleicn/cloud-computer/blob/main/docs/apps.md) · [按场景看功能截图](https://github.com/fengleicn/cloud-computer#周六去划船) · [加密和隐私](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-security.md)
 
-**一台能运行 Linux 的浏览器电脑**
+## 那台能写 C 的电脑
 
-![云电脑的照片应用和 Linux 终端，使用 GCC 编译 C 程序](https://cnhome.top/showcase/desktop.webp)
+<p align="center">
+  <img width="31%" alt="发现页点云电脑" src="https://cnhome.top/showcase/yunxin-discover.png">
+  <img width="31%" alt="授权后打开自己的桌面" src="https://cnhome.top/showcase/yunxin-desktop.png">
+  <img width="31%" alt="访达里刚保存的两份 Markdown 文件" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/finder.png">
+</p>
 
-- **试试终端。** 在「发现」或「我 → 服务」授权进入云电脑。Web Worker 中的 v86 和 WebAssembly 运行 Alpine Linux，支持 GCC、Python、Lua、SQLite。还可以在访达里看源码、整理照片、编辑文稿或做笔记。
-- **换台设备继续。** OAuth 2.0 与 PKCE 建立独立桌面会话。每个账号单独保存快照，分片上传后检查版本，防止旧窗口覆盖新文件。个人备份、还原和重置只影响自己的电脑。共享社区云盘需要主动发布。
-- **跟一张订单走完工厂。** 在独立的企业演示环境里体验 CRM、ERP、MES、IoT 和财务，再通过数据要素流通平台审批，进入可信空间查询获准的指标。
+打开「发现 → 云电脑 → 终端」。第一次会下载 Linux 环境。等提示符出来，直接试试里面那份 `hello.c`。
 
-| 文件与邮件 | MES 生产工单 |
-| :---: | :---: |
-| ![文件与邮件](https://cnhome.top/showcase/files.webp) | ![MES 生产工单](https://cnhome.top/showcase/mes.webp) |
-| **游戏大厅 · 15 款游戏** | **多房间聊天室** |
-| ![游戏大厅](https://cnhome.top/showcase/games.webp) | ![多房间聊天室](https://cnhome.top/showcase/chat.webp) |
+```sh
+gcc hello.c -o hello && ./hello
+```
 
-[从浏览器到 Cloudflare Workers、Durable Objects 与 SQLite 的实现](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [企业流程与权限](https://github.com/fengleicn/cloud-computer/blob/main/enterprise/README.md) · [移动端测试](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
+![照片窗口旁边的 Alpine Linux 终端，GCC 编译并运行了 C 程序](https://cnhome.top/showcase/desktop.webp)
 
-## Telegram Collector　·　先预览，再同步
+我喜欢这张图里两个完全不搭的窗口。左边在翻相册，右边在跑 Linux。v86 和 WebAssembly 让程序在浏览器里执行，关掉页面，进程就停了。保存并同步过的主目录，下次打开还在。
 
-**[GitHub](https://github.com/fengleicn/telegram_collector)**　·　[PyPI](https://pypi.org/project/telegram-collector/)　·　[命令与配置](https://github.com/fengleicn/telegram_collector/blob/master/README.md)
+每个云信账号用 OAuth 2.0 和 PKCE 打开自己的电脑。云端用 Cloudflare Workers、Durable Objects 和 SQLite 保存数据。个人备份、还原、重置只管这台电脑。**共享社区云盘**里主动发布的文件，其他登录用户也能下载。
 
-我把重复整理照片和视频的工作做成了一个 Python 命令行工具。用 `tgc` 列出聊天、核对来源和目标，先看预计会发多少条，再选择补齐历史或只监听新消息。Telethon 负责通信，SQLite 按账号和目标记录发送进度。
+<p align="center">
+  <img width="48%" alt="桌面里的 15 款小游戏" src="https://cnhome.top/showcase/games.webp">
+  <img width="48%" alt="制造执行系统里的生产工单" src="https://cnhome.top/showcase/mes.webp">
+</p>
 
-![离线示例，Telegram Collector 扫描 14 条，跳过 2 个重复项，预计发送 12 条](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
+闲下来可以逛虚拟网站、开一个聊天室、玩两局五子棋。想换点费脑子的，桌面里还有一套工厂应用。接一笔订单，查库存、排生产、看设备读数，再去财务核账。CRM、ERP、MES、IoT 和财务共用演示业务记录。数据要素流通平台和可信空间负责申请、审批和查汇总数据。
+
+[看云电脑的实际操作](https://github.com/fengleicn/cloud-computer#云电脑) · [架构图和授权过程](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [企业流程](https://github.com/fengleicn/cloud-computer/blob/main/enterprise/README.md) · [手机交互测试](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
+
+## [Telegram Collector](https://github.com/fengleicn/telegram_collector)
+
+另一个项目只用敲几行命令。假设两个摄影群都发过同一张图，把它们整理进归档群时，我只想让那张图出现一次。
+
+![在两个测试群里扫到 14 条消息，其中 2 条重复，预计向归档群发送 12 条](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
 
 ```sh
 python -m pip install --upgrade telegram-collector
 tgc --help
 ```
 
-`init` 创建配置，`dialogs` 查 ID，`check` 离线检查，`preview` 预览发送量，`history` 补齐历史，`watch` 持续监听。支持多来源与多目标、媒体说明、去重、中断续传、限速等待和 SOCKS5。图中用离线测试数据运行，没有发送真实消息。请只复制获准分享的内容，保护好本地配置和会话文件，并遵守 [Telegram API 条款](https://core.telegram.org/api/terms)。
+我一般先用 `tgc dialogs` 查群号，配好来源和目标，再跑 `tgc preview`。看到上图的 12 条，实际上还一条都没发。确认后用 `history` 补历史，或用 `watch` 接着收新消息。
 
-## 学习、致敬与使用边界
+在 0.4.0 的代码里，还能先挑出七月的照片。下面这次只发了 7 张，`tgc status` 能看到每个群处理到了哪条。改天再收全部，剩下的 5 条才会发过去。
 
-我由衷敬佩微信团队对沟通体验的打磨，也非常钦佩 Apple 团队让 macOS 的窗口、字体和手势自然衔接的功力。云信是我的非营利编程学习项目，使用 OpenAI Codex 辅助开发和测试。这些是独立个人项目，与腾讯、Apple、Telegram 或 OpenAI 没有官方隶属或背书关系。相关名称和素材归各权利人所有。
+![按日期筛选照片后发送 7 张，status 列出两个来源的进度](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/progress.png)
+
+工具用 Python、Telethon 和 SQLite 写成，支持多来源、多目标、保留说明、中断续传、限流等待和 SOCKS5。上面是离线测试输出。请只处理有权分享的内容，保护好凭据和会话文件，并遵守 [Telegram API 条款](https://core.telegram.org/api/terms)。
+
+[命令示例和配置文件](https://github.com/fengleicn/telegram_collector#先把群选对) · [PyPI](https://pypi.org/project/telegram-collector/) · [报告问题](https://github.com/fengleicn/telegram_collector/issues)
+
+## 关于这两个项目
+
+自己动手做了聊天和桌面，才知道键盘弹起后最后一句话该停在哪儿，窗口关掉再打开该回哪儿，都值得反复试。非常敬佩微信团队和 Apple 的设计与工程团队在这些细节上花的心思。
+
+云信是我个人的非营利编程学习项目，使用 OpenAI Codex 辅助开发和测试。这两个项目均独立维护，与腾讯、Apple、Telegram、OpenAI 无官方隶属或背书关系。名称和素材归各自权利人所有。
 
 **请用单独的测试账号体验云信。** 云信与腾讯微信互不相通。服务端能解密受保护的内容，未提供端到端加密。个人备份 ZIP 没有加密，公开聊天室、社区文件和企业演示记录可能被他人访问。演示可变更、暂停或重置，请勿提交敏感资料、真实业务或交易数据。
 
