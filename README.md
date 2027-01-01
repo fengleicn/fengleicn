@@ -1,53 +1,31 @@
-## CNHOME 云上桌面
+## CNHOME · 云信与个人云电脑
 
-> 一台运行在浏览器里的电脑，拥有自己的文件系统、Linux 内核、编译器和工业管理系统。
+我想弄清楚一件事。只用浏览器，能不能做出一台随账号走的电脑？
 
-我用原生 JavaScript 构建了一套 macOS 风格的云端桌面环境。在同一张桌面上，你可以用 GCC 编译 C 程序，也可以从一张发运单追溯到产品使用的原料批次。
+我从一个虚拟互联网做起，逐步写出了窗口管理、文件系统、即时通讯和能运行 GCC 的 Linux 终端。现在，打开云信的「发现」或「服务」，就能进入自己的云电脑。
 
-**[在线体验](https://cnhome.top/)** · [Linux 终端](https://cnhome.top/#terminal) · [MES 系统](https://cnhome.top/#mes)
+**[体验云信](https://wechat.cnhome.top/)** · [打开云电脑](https://cnhome.top/) · [查看源码](https://github.com/fengleicn/cloud-computer) · [系统架构与时序图](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md)
 
-演示账号及密码均为 `admin`。
+![浏览器里的 Linux 终端与照片应用](https://cnhome.top/showcase/desktop.webp)
 
-![CNHOME 云上桌面](https://cnhome.top/showcase/desktop.webp)
+### 我最喜欢的三个实现
 
-### 核心技术
+- **在浏览器里编译 C。** WebAssembly 和 v86 在 Web Worker 中运行 Alpine Linux。终端写下的源码可以直接在桌面的文件管理器里查看。
+- **换设备接着做。** 云信通过 OAuth 2.0 与 PKCE 授权登录。每个账号独立保存桌面快照，分片上传和版本检查防止旧窗口覆盖新文件。主动放进共享社区云盘的文件才会对其他桌面用户开放。
+- **用一张订单串起工厂。** 在独立的企业演示环境中，从 CRM、ERP 到 MES、IoT 和财务，试着沿工单追踪原料批次和账务记录。
 
-`JavaScript` `WebAssembly` `Linux` `v86` `Cloudflare Workers` `Durable Objects` `SQLite` `IndexedDB` `WebSocket` `PWA`
-
-### 技术亮点
-
-- **浏览器虚拟化** — 基于 WebAssembly 和 v86 模拟 x86 计算机，在 Web Worker 中运行 Alpine Linux，内置 GCC、Python、Lua 和 SQLite，支持本地代码编译与执行。
-
-- **桌面系统架构** — 自主实现多窗口管理、应用生命周期、窗口调度、Dock、全局搜索及移动端触控交互。
-
-- **持久化文件系统** — 基于 IndexedDB 实现本地文件管理，打通 Linux 开发环境与桌面文件系统，支持 ZIP 整机备份与恢复。
-
-- **工业数字化应用** — 集成 CRM、ERP、MES、IoT 和财务系统，实现跨系统业务协同、岗位权限控制、生产批次追溯及财务自动记账。
-
-- **Serverless 架构** — 基于 Cloudflare Workers、Durable Objects 与 SQLite 构建服务端，支持实时通信、云盘存储及企业业务数据管理。
-
-- **PWA 与即时通讯** — 支持应用安装、离线缓存、WebSocket 实时消息、图片、语音、Web Push 推送及未读消息角标。
-
-### 应用展示
-
-| 文件系统与邮件 | MES 制造执行系统 |
+| 文件与邮件 | MES 工单 |
 | :---: | :---: |
-| ![文件系统](https://cnhome.top/showcase/files.webp) | ![MES](https://cnhome.top/showcase/mes.webp) |
+| ![文件与邮件](https://cnhome.top/showcase/files.webp) | ![生产工单](https://cnhome.top/showcase/mes.webp) |
+| **游戏大厅** | **公共聊天室** |
+| ![游戏大厅](https://cnhome.top/showcase/games.webp) | ![公共聊天室](https://cnhome.top/showcase/chat.webp) |
 
-| 游戏大厅 | 即时通讯 |
-| :---: | :---: |
-| ![游戏大厅](https://cnhome.top/showcase/games.webp) | ![聊天室](https://cnhome.top/showcase/chat.webp) |
+### 关于这个项目
 
-### 项目理念
+出于对微信和 Apple 工程团队的由衷敬意，我把日常使用中那些自然的手势、窗口和消息交互当作编程学习的课题。CNHOME 是我的非营利个人学习项目，使用 OpenAI Codex 辅助开发和测试，与腾讯、Apple、OpenAI 无官方隶属或背书关系。
 
-这个项目最初源于一个简单的想法。
+云信使用独立测试账号，与腾讯微信不互通。请勿使用真实服务的密码或上传隐私资料。服务端可以解密受保护内容，演示数据可能被重置，未接入真实支付。图中数据均为虚构。
 
-**浏览器究竟能在多大程度上成为一台真正的电脑？**
+**[自有代码限个人非商业学习](https://github.com/fengleicn/cloud-computer/blob/main/LICENSE)**，未经另行许可请勿商用、再分发或对外搭站。请尊重第三方权利，勿用于仿冒或侵权。详见[使用须知与免责声明](https://github.com/fengleicn/cloud-computer/blob/main/LEGAL.md)和[第三方声明](https://github.com/fengleicn/cloud-computer/blob/main/THIRD_PARTY_NOTICES.md)。
 
-从模拟 2006 年的虚拟互联网，到桌面操作系统、Linux 虚拟化，再到工业数字化应用，CNHOME 是我对 Web 技术边界的一次持续探索。
-
----
-
-🌐 [cnhome.top](https://cnhome.top/)
-
-*当前为公开演示环境，工单与聊天截图使用虚构数据。*
+权利通知与下架请求请联系 [673319230@qq.com](mailto:673319230@qq.com)。我会核查并在需要时及时处理。
