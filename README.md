@@ -2,13 +2,17 @@
 
 [English](https://github.com/fengleicn/fengleicn/blob/main/README.en.md)　·　[我写的云信](https://github.com/fengleicn/cloud-computer)　·　[Telegram Collector](https://github.com/fengleicn/telegram_collector)　·　[给我写邮件](mailto:673319230@qq.com)
 
-我给自己的网站写了个聊天室。写着写着，想在旁边加个桌面。既然有桌面，总得能放文件吧？有了文件，又想在里面写点 C。最后，聊天室旁边真的多了一台能编译程序的电脑。
+我写了个聊天应用，里面有台能编译 C 的电脑。下面是我在同一个浏览器窗口里翻照片、跑 `hello.c` 的样子。
 
-现在它藏在云信的「发现」里。想知道这个项目为什么还叫 `cloud-computer`，大致就是这么回事。
+[![云电脑里的照片和终端并排打开，GCC 正在编译运行 hello.c](https://cnhome.top/showcase/desktop.webp)](https://github.com/fengleicn/cloud-computer#云电脑)
+
+想自己试试？[打开云信](https://cnhome.top/)，用单独的测试账号进入「发现 → 云电脑」，允许登录后打开「终端」。等 Linux 启动，点一下「运行」，就能看到 `Hello, CNHOME!`。改掉「源码」里的问候语，再跑一次，点「访达」还能找到刚改过的文件。
+
+我还写了一个 [Telegram Collector](#telegram-collector)，用来整理自己有权归档的照片和视频。两个群都发过同一张图，收进归档群时我只想留一份。
 
 ## [云信](https://cnhome.top/)
 
-如果只看一组图，我想给你看这三张。
+云信最早是我网站上的一个聊天室。我给它加了桌面，后来又把桌面放进了聊天应用。仓库名 [`cloud-computer`](https://github.com/fengleicn/cloud-computer) 就这么留了下来。
 
 <p align="center">
   <img width="31%" alt="划船群里有人在统计人数，有人在问咖啡加不加奶" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/boat.png">
@@ -42,15 +46,13 @@
   <img width="31%" alt="访达里刚保存的两份 Markdown 文件" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/finder.png">
 </p>
 
-打开「发现 → 云电脑 → 终端」。第一次会下载 Linux 环境。等提示符出来，直接试试里面那份 `hello.c`。
+终端第一次启动时会下载约 55 MiB 的 Linux 环境。习惯用命令行的话，可以自己编译示例程序。
 
 ```sh
 gcc hello.c -o hello && ./hello
 ```
 
-![照片窗口旁边的 Alpine Linux 终端，GCC 编译并运行了 C 程序](https://cnhome.top/showcase/desktop.webp)
-
-我喜欢这张图里两个完全不搭的窗口。左边在翻相册，右边在跑 Linux。v86 和 WebAssembly 让程序在浏览器里执行，关掉页面，进程就停了。保存并同步过的主目录，下次打开还在。
+我想让电脑记住改过的代码，又不想为每个账号一直开着一台服务器。于是我用 [v86 和 WebAssembly](https://github.com/fengleicn/cloud-computer/blob/main/desktop/tools/vm.js) 在浏览器里跑 Alpine Linux。关掉页面，进程就停了。下次打开时，[已经同步的主目录](https://github.com/fengleicn/cloud-computer/blob/main/desktop/tools/home.js)还在。
 
 每个云信账号用 OAuth 2.0 和 PKCE 打开自己的电脑。云端用 Cloudflare Workers、Durable Objects 和 SQLite 保存数据。个人备份、还原、重置只管这台电脑。**共享社区云盘**里主动发布的文件，其他登录用户也能下载。
 
@@ -65,7 +67,7 @@ gcc hello.c -o hello && ./hello
 
 ## [Telegram Collector](https://github.com/fengleicn/telegram_collector)
 
-另一个项目只用敲几行命令。假设两个摄影群都发过同一张图，把它们整理进归档群时，我只想让那张图出现一次。
+下面是用测试数据跑 `tgc preview` 的结果。两个摄影群一共 14 条消息，里面有两条重复。预览列出了准备发往归档群的 12 条，这一步不会发送消息。
 
 ![在两个测试群里扫到 14 条消息，其中 2 条重复，预计向归档群发送 12 条](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
 
@@ -74,9 +76,9 @@ python -m pip install --upgrade telegram-collector
 tgc --help
 ```
 
-我一般先用 `tgc dialogs` 查群号，配好来源和目标，再跑 `tgc preview`。看到上图的 12 条，实际上还一条都没发。确认后用 `history` 补历史，或用 `watch` 接着收新消息。
+先用 `tgc dialogs` 查群号，配好来源和目标，再跑 `tgc preview`。确认后用 `tgc history` 补历史，或用 `tgc watch` 接着收新消息。
 
-在 0.4.0 的代码里，还能先挑出七月的照片。下面这次只发了 7 张，`tgc status` 能看到每个群处理到了哪条。改天再收全部，剩下的 5 条才会发过去。
+我先挑出七月的照片。下面这次只发了 7 张，`tgc status` 能看到每个群处理到了哪条。改天再收全部，剩下的 5 条才会发过去。
 
 ![按日期筛选照片后发送 7 张，status 列出两个来源的进度](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/progress.png)
 

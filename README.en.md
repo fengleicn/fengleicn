@@ -2,13 +2,17 @@
 
 [简体中文](https://github.com/fengleicn/fengleicn/blob/main/README.md) · [Yunxin](https://github.com/fengleicn/cloud-computer/blob/main/README.en.md) · [Telegram Collector](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md) · [Email me](mailto:673319230@qq.com)
 
-I put a chat room on my website. Then I wanted a desktop next to it. A desktop needs somewhere to put files, and once I could save a file, I wanted to write a little C. That's how the chat room ended up with a computer that can compile programs.
+I made a messenger with a computer inside it. Here's what browsing photos and compiling `hello.c` look like in the same browser tab.
 
-These days the computer is tucked away in the Discover tab of a messenger. The repo is still called `cloud-computer`.
+[![Photos and a Linux terminal running GCC in Cloud Computer](https://cnhome.top/showcase/desktop.webp)](https://github.com/fengleicn/cloud-computer/blob/main/README.en.md#cloud-computer)
+
+To try it, [open Yunxin](https://cnhome.top/) with a separate test account. Choose **Discover → Cloud Computer** (发现 → 云电脑), approve sign-in and open Terminal (终端). When Linux is ready, tap Run (运行) to see `Hello, CNHOME!`. Change the greeting under Source (源码), run it again and open Finder (访达) to see your edit on disk.
+
+I also wrote [Telegram Collector](#telegram-collector) to organize photos and videos I have permission to archive. When the same photo turns up in two chats, I want just one copy in the archive.
 
 ## [Yunxin](https://cnhome.top/)
 
-If I could show you just three screenshots, I'd pick these.
+Yunxin started as a chat room on my website. I built a desktop around it, then put the desktop inside a messenger. That's how the repo got its name, [`cloud-computer`](https://github.com/fengleicn/cloud-computer/blob/main/README.en.md).
 
 <p align="center">
   <img width="31%" alt="Friends talk about a boat reservation and who takes milk in their coffee" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/boat.png">
@@ -42,15 +46,13 @@ You can also exchange contact cards, stickers and files, post a group announceme
   <img width="31%" alt="Two Markdown files saved in the Documents folder" src="https://raw.githubusercontent.com/fengleicn/cloud-computer/main/docs/tour/finder.png">
 </p>
 
-Go to **Discover → Cloud Computer → Terminal** (发现 → 云电脑 → 终端). Wait for Linux to download the first time, then try the copy of `hello.c` that's already there.
+Terminal downloads about 55 MiB on first use. If you prefer the command line, compile the sample yourself.
 
 ```sh
 gcc hello.c -o hello && ./hello
 ```
 
-![The photo library behind an Alpine Linux terminal compiling and running a small C program](https://cnhome.top/showcase/desktop.webp)
-
-I like the odd pairing of windows in that picture. There's a photo album on the left and a Linux shell on the right. v86 and WebAssembly run the guest in the browser. Closing the tab stops your processes. The home directory survives once it's saved and synced.
+I wanted the computer to remember my edits without keeping a server running for every account. So I run Alpine Linux in the browser using [v86 and WebAssembly](https://github.com/fengleicn/cloud-computer/blob/main/desktop/tools/vm.js). Closing the tab stops the processes. The [synced home directory](https://github.com/fengleicn/cloud-computer/blob/main/desktop/tools/home.js) is there when you come back.
 
 Each Yunxin account opens its own desktop via OAuth 2.0 with PKCE. Cloudflare Workers, Durable Objects and SQLite handle the server side. Personal ZIP backups, restores and resets apply to one desktop. Files you publish to the **community drive** are available to every signed-in desktop user.
 
@@ -65,7 +67,7 @@ You can wander around fictional websites, open a chat room or play Gomoku. You c
 
 ## [Telegram Collector](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md)
 
-My other project fits in a terminal. Say two photography chats have a shot in common. I want both chats to feed one archive, where that shot should appear once.
+Here’s a run of `tgc preview` against two sample photography chats. Fourteen posts, two duplicates, twelve ready for the archive. The preview leaves the destination untouched.
 
 ![Two sample chats, 14 posts, two duplicates and 12 possible deliveries](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
 
@@ -74,9 +76,9 @@ python -m pip install --upgrade telegram-collector
 tgc --help
 ```
 
-I use `tgc dialogs` to find the chat IDs, configure the sources and destination, then run `tgc preview`. The 12 in the screenshot is a prediction. Nothing has been sent yet. Use `history` to catch up or `watch` to follow new posts.
+I use `tgc dialogs` to find the chat IDs, configure the sources and destination, then run `tgc preview`. Once the list looks right, I use `tgc history` to catch up or `tgc watch` to follow new posts.
 
-In the 0.4.0 code I can start with just the photos from July. That sends seven, and `tgc status` tells me how far each chat got. If I decide I want the rest later, only five are left to send.
+This time I started with just the photos from July. That sends seven, and `tgc status` tells me how far each chat got. If I decide I want the rest later, only five are left to send.
 
 ![Seven July photos sent, followed by progress for each source chat](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/progress.png)
 
