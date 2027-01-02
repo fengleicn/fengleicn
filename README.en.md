@@ -1,41 +1,58 @@
-# Hi, I'm fengleicn
+# Hi, I’m fengleicn
 
-[简体中文](https://github.com/fengleicn/fengleicn/blob/main/README.md) · [CNHOME](https://cnhome.top/) · [Email me](mailto:673319230@qq.com)
+[简体中文](https://github.com/fengleicn/fengleicn/blob/main/README.md) · [CNHOME](https://cnhome.top/) · [Email](mailto:673319230@qq.com)
 
-I maintain two projects. [Yunxin](https://wechat.cnhome.top/) is a web messenger with a guide to Ningbo and a personal desktop. [Telegram Collector](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md) brings photos and videos from several chats into one archive.
+Can a phone browser run a desktop that remembers my files? Can I organize photos from several chats without starting over every time a connection drops? These are the two projects I maintain.
+
+| Project | Try it | Built with |
+| --- | --- | --- |
+| [Yunxin](https://github.com/fengleicn/yunxin) | [Open the app](https://wechat.cnhome.top/) · [Ningbo guide](https://wechat.cnhome.top/#local) · [Cloud Computer](https://wechat.cnhome.top/#desktop) | PWA, WebRTC, Cloudflare Workers, SQLite, WebAssembly |
+| [Telegram Collector](https://github.com/fengleicn/telegram_collector) | [Setup](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md) · [PyPI](https://pypi.org/project/telegram-collector/) | Python, asyncio, Telethon, SQLite |
 
 ## [Yunxin](https://wechat.cnhome.top/)
 
-Open Yunxin in a browser or [install it on your phone](https://github.com/fengleicn/yunxin/blob/main/docs/apps.md). The interface is in Chinese. Chat one-on-one or in groups, make voice and video calls, or start a group sign-up list. Tap a search result to jump back to the conversation. In Moments, you can choose who sees each post.
+Planning a Saturday walk in Ningbo? Share a photo in a group and collect sign-ups. Jump back to the original message by date, or hold a voice note for a transcript. Yunxin also has voice and video calls, Moments and short videos. The interface is in Chinese and [installs on a phone](https://github.com/fengleicn/yunxin/blob/main/docs/apps.md).
 
 <p align="center">
-  <img width="31%" alt="A photo and a sign-up list in a group chat" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/boat.png">
-  <img width="31%" alt="A photo post and comments in Moments" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/post.png">
-  <img width="31%" alt="The Local Life home screen" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/local-start.png">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/boat.png" alt="Group sign-ups and photos">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/read.png" alt="Transcribing a voice note">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/post.png" alt="A photo post and comments in Moments">
 </p>
 
-**[Local Life](https://wechat.cnhome.top/#local)** lists about 3,000 places across Ningbo's ten districts, counties and county-level cities. Search by area or landmark for restaurants, cafés and parks, browse photos, or explore mountain trails and historic paths. Tap **去这里** for walking, cycling or driving directions. Pick a landmark to skip device location access.
+**[Local Life](https://wechat.cnhome.top/#local)**　For a quieter walk, look up Longgong Village and the stone houses along the stream. The guide lists 3,285 places across Ningbo with on-site photos for 275 of them. Pick a landmark by hand and get walking, cycling or driving directions with foreground voice guidance. Some trail records cover only part of a path. Check access before heading out.
 
-**[Cloud Computer](https://wechat.cnhome.top/#desktop)** lets you chat, organize files and edit documents on your own desktop. Open Terminal (终端), wait for Alpine Linux to start in your browser and run `gcc hello.c -o hello && ./hello` to compile and run the sample.
+<p align="center">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/local-village.png" alt="Longgong Village">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/local-trails.png" alt="Historic paths and walking trails">
+  <img width="31%" src="https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/local-route.png" alt="Walking to Tianyi Pavilion">
+</p>
 
-[![A photo and a transcribed voice note in Yunxin on Cloud Computer](https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/tour/inside.png)](https://wechat.cnhome.top/#desktop)
+**[Cloud Computer](https://wechat.cnhome.top/#desktop)**　If you try one thing, open Terminal and run `gcc hello.c -o hello && ./hello`. The compiler runs right in your browser. Organize files in Finder, open photos, edit documents and switch windows. Your desktop and files sync with your Yunxin account.
 
-Yunxin is my noncommercial learning project. It has no connection to WeChat. **Use a separate test account and a unique password. Keep sensitive data out of the demo.** The server can decrypt messages, so there is no end-to-end encryption. Backup ZIP files are unencrypted. Others can see public chat rooms and files published to the community drive. Demo data may be reset. Avoid real transactions.
+[![Photos, source code and Terminal in Cloud Computer](https://raw.githubusercontent.com/fengleicn/yunxin/main/docs/homepage/compact/cnhome/desktop.webp)](https://wechat.cnhome.top/#desktop)
 
-[Source code](https://github.com/fengleicn/yunxin/blob/main/README.en.md) · [Security and privacy](https://github.com/fengleicn/yunxin/blob/main/docs/yunxin-security.md) · [Terms](https://github.com/fengleicn/yunxin/blob/main/LEGAL.md)
+> Yunxin is a non-commercial learning demo with accounts separate from WeChat. Use fictional details and a unique password. The server can decrypt messages and administrators can read and export chats. Personal desktop ZIP files are unencrypted. Other desktop users can access community drive files. Demo data may be reset. Keep sensitive material and real transactions out of the demo.
 
-## [Telegram Collector](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md)
+[Code and English guide](https://github.com/fengleicn/yunxin/blob/main/README.en.md) · [Architecture](https://github.com/fengleicn/yunxin/blob/main/docs/architecture.md) · [Security](https://github.com/fengleicn/yunxin/blob/main/docs/yunxin-security.md) · [Data and photo credits](https://github.com/fengleicn/yunxin/blob/main/THIRD_PARTY_NOTICES.md#本地生活的地点数据)
 
-`tgc` is a Python command-line tool that copies photos, videos and captions using your Telegram account. Filter by date or media type, catch up on older posts or keep watching for new ones.
+## [Telegram Collector](https://github.com/fengleicn/telegram_collector)
 
-![An offline preview scans 14 messages, skips two duplicates and estimates 12 deliveries](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
+Organize photos, videos and captions you have permission to share across Telegram chats. Use `tgc preview` to count deliveries, `history` to catch up and `watch` to follow new posts. Filter by date or type. Each destination has its own delivery record.
 
-In this offline example, the two source chats share two media items. That leaves 12 messages for the archive. `tgc preview` sends nothing. Only copy content you have permission to share with every destination. Keep credentials and session files private.
+![An offline preview scans 14 messages and estimates 12 deliveries](https://raw.githubusercontent.com/fengleicn/telegram_collector/master/docs/preview.png)
 
-[Setup and usage](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md) · [PyPI](https://pypi.org/project/telegram-collector/) · [Telegram API terms](https://core.telegram.org/api/terms)
+In this offline example, two sources have 14 messages with two duplicates. The preview estimates 12 deliveries and sends nothing. Keep session files private and check the intended audience of every destination.
 
-## License and contact
+[Commands and configuration](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md) · [Package](https://pypi.org/project/telegram-collector/) · [Telegram API terms](https://core.telegram.org/api/terms)
 
-Yunxin's own code is licensed for [private, noncommercial study](https://github.com/fengleicn/yunxin/blob/main/LICENSE). Commercial use, redistribution, public deployment and providing services to others require separate written permission. [Third-party components and assets](https://github.com/fengleicn/yunxin/blob/main/THIRD_PARTY_NOTICES.md) have their own terms.
+## Teams I admire
 
-I maintain both projects independently. Neither is affiliated with or endorsed by Tencent, Apple, Telegram or OpenAI. For privacy or rights concerns, email [673319230@qq.com](mailto:673319230@qq.com) with the URL and a brief description. Keep personal information out of public issues.
+I love the way **Apple** makes previewing a file in Finder a single keystroke and leaves me right where I was. In **Tencent’s WeChat**, tapping a quote can pick up a thread hundreds of messages later. On an unfamiliar street, **Dianping** brings photos, listings and maps together to help me decide where to eat. Working on these interactions myself has given me real appreciation for the people who get the little things right.
+
+## Terms and contact
+
+I maintain both projects independently, with help from OpenAI Codex for coding and testing. Apple, Tencent and WeChat, Meituan and Dianping, Telegram and OpenAI have no official affiliation with the projects and do not operate or endorse them. Rights in brands, software, data and artwork remain with their owners.
+
+Yunxin’s own code is available for [private, non-commercial study](https://github.com/fengleicn/yunxin/blob/main/LICENSE). Commercial use, redistribution, public deployment or providing services to others requires separate written permission. [Third-party terms](https://github.com/fengleicn/yunxin/blob/main/THIRD_PARTY_NOTICES.md) remain in force. The Yunxin license does not apply to Telegram Collector. Appreciation, credit and non-commercial intent cannot replace permission.
+
+For copyright, trademark or privacy concerns, email [673319230@qq.com](mailto:673319230@qq.com) with a link, the basis of your claim and contact details. I will review the report and promptly remove or replace material where appropriate. [Rights notices and review](https://github.com/fengleicn/yunxin/blob/main/LEGAL.md). Keep personal information out of public issues.
