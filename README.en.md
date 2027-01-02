@@ -56,12 +56,12 @@ Each Yunxin account opens its own desktop via OAuth 2.0 with PKCE. Cloudflare Wo
 
 <p align="center">
   <img width="48%" alt="Fifteen games in the library" src="https://cnhome.top/showcase/games.webp">
-  <img width="48%" alt="Production orders on the factory desktop" src="https://cnhome.top/showcase/mes.webp">
+  <img width="48%" alt="Friends making plans in the desktop chat room" src="https://cnhome.top/showcase/chat.webp">
 </p>
 
-You can wander around fictional websites, open a chat room or play Gomoku. There's also a small factory in here. Take an order, check stock, schedule a run, read equipment data and reconcile a payment. CRM, ERP, MES, IoT and finance share a demo dataset. The data marketplace handles access requests and approvals, and the trusted workspace lets you query approved totals.
+You can wander around fictional websites, open a chat room or play Gomoku. You can also write a document, take a photo or go back to Finder to organize what you just saved.
 
-[Desktop walkthrough](https://github.com/fengleicn/cloud-computer/blob/main/README.en.md#cloud-computer) · [Architecture and sign-in](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [Factory workflows](https://github.com/fengleicn/cloud-computer/blob/main/enterprise/README.md) · [Mobile interaction tests](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
+[Desktop walkthrough](https://github.com/fengleicn/cloud-computer/blob/main/README.en.md#cloud-computer) · [Architecture and sign-in](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [Files and backups](https://github.com/fengleicn/cloud-computer/blob/main/desktop/README.md) · [Mobile interaction tests](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
 
 ## [Telegram Collector](https://github.com/fengleicn/telegram_collector/blob/master/README.en.md)
 
@@ -90,7 +90,7 @@ Building a messenger made me care where the last line of a conversation sits as 
 
 Yunxin is a non-commercial personal programming project. I use OpenAI Codex to help with development and testing. Both projects are independent, with no official affiliation with or endorsement from Tencent, Apple, Telegram or OpenAI. Names and assets belong to their respective rights holders.
 
-**Use a separate test account for Yunxin.** It does not connect to WeChat. Protected content can be decrypted by the server. There is no end-to-end encryption. Personal ZIP backups are unencrypted. Public rooms, community files and enterprise demo records may be visible to others. The demo can change, pause or reset. Keep private data, real business records and financial transactions out of it.
+**Use a separate test account for Yunxin.** It does not connect to WeChat. Protected content can be decrypted by the server. There is no end-to-end encryption. Personal ZIP backups are unencrypted. Public rooms and community files may be visible to others. The demo can change, pause or reset. Keep private data, real business records and financial transactions out of it.
 
 Yunxin's original code is covered by the [Personal Study License](https://github.com/fengleicn/cloud-computer/blob/main/LICENSE). Commercial use, redistribution, public hosting and offering services to others require separate written permission. Check each project's terms and third-party licenses individually. Avoid impersonation, misleading use and infringement. Educational intent and notices cannot replace required permissions or waive statutory obligations.
 

@@ -56,12 +56,12 @@ gcc hello.c -o hello && ./hello
 
 <p align="center">
   <img width="48%" alt="桌面里的 15 款小游戏" src="https://cnhome.top/showcase/games.webp">
-  <img width="48%" alt="制造执行系统里的生产工单" src="https://cnhome.top/showcase/mes.webp">
+  <img width="48%" alt="聊天室里约好一起看流星雨" src="https://cnhome.top/showcase/chat.webp">
 </p>
 
-闲下来可以逛虚拟网站、开一个聊天室、玩两局五子棋。想换点费脑子的，桌面里还有一套工厂应用。接一笔订单，查库存、排生产、看设备读数，再去财务核账。CRM、ERP、MES、IoT 和财务共用演示业务记录。数据要素流通平台和可信空间负责申请、审批和查汇总数据。
+闲下来可以逛虚拟网站、开一个聊天室、玩两局五子棋。也能在文本编辑里写文稿、用相机拍照、回到访达整理刚才保存的文件。
 
-[看云电脑的实际操作](https://github.com/fengleicn/cloud-computer#云电脑) · [架构图和授权过程](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [企业流程](https://github.com/fengleicn/cloud-computer/blob/main/enterprise/README.md) · [手机交互测试](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
+[看云电脑的实际操作](https://github.com/fengleicn/cloud-computer#云电脑) · [架构图和授权过程](https://github.com/fengleicn/cloud-computer/blob/main/docs/architecture.md) · [文件和备份](https://github.com/fengleicn/cloud-computer/blob/main/desktop/README.md) · [手机交互测试](https://github.com/fengleicn/cloud-computer/blob/main/docs/yunxin-ui.md)
 
 ## [Telegram Collector](https://github.com/fengleicn/telegram_collector)
 
@@ -90,7 +90,7 @@ tgc --help
 
 云信是我个人的非营利编程学习项目，使用 OpenAI Codex 辅助开发和测试。这两个项目均独立维护，与腾讯、Apple、Telegram、OpenAI 无官方隶属或背书关系。名称和素材归各自权利人所有。
 
-**请用单独的测试账号体验云信。** 云信与腾讯微信互不相通。服务端能解密受保护的内容，未提供端到端加密。个人备份 ZIP 没有加密，公开聊天室、社区文件和企业演示记录可能被他人访问。演示可变更、暂停或重置，请勿提交敏感资料、真实业务或交易数据。
+**请用单独的测试账号体验云信。** 云信与腾讯微信互不相通。服务端能解密受保护的内容，未提供端到端加密。个人备份 ZIP 没有加密，公开聊天室和社区文件可能被他人访问。演示可变更、暂停或重置，请勿提交敏感资料、真实业务或交易数据。
 
 云信自有代码适用[个人非商业学习许可](https://github.com/fengleicn/cloud-computer/blob/main/LICENSE)，未经另行书面授权不得商用、再分发、公开搭站或对外提供服务。各项目和第三方组件的授权范围分别判断。请勿用于仿冒、误导或侵犯他人权利。学习目的和说明文字不能代替必要授权或免除法定责任。
 
